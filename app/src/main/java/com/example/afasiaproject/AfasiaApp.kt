@@ -42,10 +42,15 @@ fun AfasiaApp() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AfasiaTopBar() {
-    Column {
+fun AfasiaTopBar(
+
+    ) {
+    Column (
+        modifier = Modifier.padding(horizontal = 32.dp)
+
+
+    ){
         TopAppBar(
-            modifier = Modifier.padding(horizontal = 32.dp),
             title = {
                 Text(
                     text = "Afasia Project"
@@ -66,7 +71,7 @@ fun ActualPhrase(
 ) {
     Text(
         text = "Actual phrase",
-        modifier = modifier.padding(vertical = 8.dp, horizontal = 32.dp)
+        modifier = modifier.padding(vertical = 8.dp)
     )
     PhraseViewModel()
 }

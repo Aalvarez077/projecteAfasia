@@ -19,7 +19,6 @@ public fun HorizontalDivider() {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         HorizontalDivider(
-            modifier = Modifier.padding(horizontal = 32.dp),
             thickness = 2.dp
         )
     }
