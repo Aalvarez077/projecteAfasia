@@ -70,7 +70,7 @@ fun ActualPhrase(
     modifier: Modifier = Modifier
 ) {
     Text(
-        text = "Actual phrase",
+        text = "Frase Actual:",
         modifier = modifier.padding(vertical = 8.dp)
     )
     PhraseViewModel()
