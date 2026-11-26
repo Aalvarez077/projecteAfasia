@@ -1,5 +1,7 @@
 package com.example.afasiaproject.ui.theme
 import androidx.compose.ui.graphics.Color
+import com.example.afasiaproject.ui.VocabularyManager
+
 
 val primaryLight = Color(0xFF415F91)
 val onPrimaryLight = Color(0xFFFFFFFF)
@@ -511,3 +513,19 @@ val onCategory12DarkHighContrast = Color(0xFF000000)
 val category12ContainerDarkHighContrast = Color(0xFFFFAF95)
 val onCategory12ContainerDarkHighContrast = Color(0xFF1D0400)
 
+
+val categoryColors = listOf(
+    category1Light, category2Light, category3Light, category4Light,
+    category5Light, category6Light, category7Light, category8Light,
+    category9Light, category10Light, category11Light, category12Light
+)
+fun getCategoryColor(categoryName: String): Color {
+    val categories = VocabularyManager.getCategories()
+    val index = categories.indexOf(categoryName)
+
+    if (index == -1) {
+        return Color.Gray
+    }
+
+    return categoryColors[index % categoryColors.size]
+}
