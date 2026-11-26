@@ -1,25 +1,23 @@
 package com.example.afasiaproject.ui
 
+import android.content.Context
 import kotlinx.serialization.json.*
-import java.io.File
 
 object VocabularyManager {
-    // Usamos JsonElement para que no falle al encontrar el objeto de "Feina"
-    private val jsonFile: Map<String, JsonElement> by lazy {
-        val file = File("app/src/main/java/com/example/afasiaproject/data/dictionary.json")
-        if (file.exists()) {
-            Json.decodeFromString(file.readText())
-        } else {
-            emptyMap()
+    private var jsonFile: Map<String, JsonElement> = emptyMap()
+
+    // Llama a esta función UNA VEZ en el onCreate de tu MainActivity
+    fun init(context: Context) {
+        try {
+            val jsonString = context.assets.open("dictionary.json").bufferedReader().use { it.readText() }
+            jsonFile = Json.decodeFromString(jsonString)
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
-    // Las categorías son las llaves del JSON
-    fun getCategories(): List<String> {
-        return jsonFile.keys.toList()
-    }
+    fun getCategories(): List<String> = jsonFile.keys.toList()
 
-    // Si es una lista devuelve palabras, si es un objeto (como Feina) devuelve sus claves
     fun getWords(category: String): List<String> {
         val element = jsonFile[category] ?: return emptyList()
         return when (element) {
@@ -28,4 +26,6 @@ object VocabularyManager {
             else -> emptyList()
         }
     }
+
+    fun hasSubcategories(name: String): Boolean = jsonFile[name] is JsonObject
 }
