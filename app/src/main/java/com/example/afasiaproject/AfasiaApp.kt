@@ -2,6 +2,11 @@ package com.example.afasiaproject
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -15,6 +20,8 @@ import androidx.navigation.compose.rememberNavController
 import com.example.afasiaproject.navegation.AppNavegation
 import com.example.afasiaproject.ui.ElevatedWordPhrase
 import com.example.afasiaproject.ui.HorizontalDivider
+import com.example.afasiaproject.ui.PhraseViewModel
+import com.example.afasiaproject.ui.VocabularyManager
 import com.example.afasiaproject.ui.theme.AfasiaProjectTheme
 
 @Composable
@@ -59,9 +66,9 @@ fun ActualPhrase(
 ) {
     Text(
         text = "Actual phrase",
-        modifier = modifier.padding(vertical = 16.dp, horizontal = 32.dp)
+        modifier = modifier.padding(vertical = 8.dp, horizontal = 32.dp)
     )
-    ElevatedWordPhrase("word")
+    PhraseViewModel()
 }
 
 @Preview(showBackground = true)

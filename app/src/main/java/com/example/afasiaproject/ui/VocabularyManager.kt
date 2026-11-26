@@ -1,17 +1,31 @@
 package com.example.afasiaproject.ui
 
-import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.*
 import java.io.File
-object VocabularyManager{
-    //By Lazy hace que solo lo lea una vez para no cargar la memoria
-    private val jsonFile: Map<String, List<String>>by lazy {
-        val content = File("dictionary.json").readText()
-        Json.decodeFromString(content)
+
+object VocabularyManager {
+    // Usamos JsonElement para que no falle al encontrar el objeto de "Feina"
+    private val jsonFile: Map<String, JsonElement> by lazy {
+        val file = File("app/src/main/java/com/example/afasiaproject/data/dictionary.json")
+        if (file.exists()) {
+            Json.decodeFromString(file.readText())
+        } else {
+            emptyMap()
+        }
     }
-    fun getCategories(): List<String>{
+
+    // Las categorías son las llaves del JSON
+    fun getCategories(): List<String> {
         return jsonFile.keys.toList()
     }
-    fun getWords(category: String): List<String>{
-        return jsonFile[category] ?: emptyList()
+
+    // Si es una lista devuelve palabras, si es un objeto (como Feina) devuelve sus claves
+    fun getWords(category: String): List<String> {
+        val element = jsonFile[category] ?: return emptyList()
+        return when (element) {
+            is JsonArray -> element.map { it.jsonPrimitive.content }
+            is JsonObject -> element.keys.toList()
+            else -> emptyList()
+        }
     }
 }
