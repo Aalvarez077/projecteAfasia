@@ -9,7 +9,6 @@ import java.io.InputStreamReader
 object VocabularyManager {
     private var jsonFile: Map<String, JsonElement> = emptyMap()
 
-    // Llama a esta función UNA VEZ en el onCreate de tu MainActivity
     fun init(context: Context) {
         try {
             val inputStream: InputStream = context.assets.open("dictionary.json")
@@ -17,7 +16,6 @@ object VocabularyManager {
             val jsonString = reader.readText()
             reader.close()
             inputStream.close()
-
             jsonFile = Json.decodeFromString(jsonString)
         } catch (e: Exception) {
             e.printStackTrace()
@@ -28,37 +26,49 @@ object VocabularyManager {
         return jsonFile.keys.toList()
     }
 
-    fun getWords(category: String): List<String> {
-        val element = jsonFile.get(category)
-        if (element is JsonArray) {
-            return element.map { it.jsonPrimitive.content}
+    private fun findElement(name: String): JsonElement? {
+        val rootElement = jsonFile.get(name)
+        if (rootElement != null) {
+            return rootElement
         }
-        return emptyList()
-    }
-    fun getWords(category: String, subcategory: String?): List<String>{
-        val element = jsonFile.get(category)
-        if (element is JsonObject) {
-            val subElement = element.get(subcategory)
-            if (subElement is JsonArray) {
-                return subElement.map { it.jsonPrimitive.content }
+        for (entry in jsonFile) {
+            val value = entry.value
+            if (value is JsonObject) {
+                val sub = value.get(name)
+                if (sub != null) {
+                    return sub
+                }
             }
+        }
+        return null
+    }
+
+    fun getWords(name: String): List<String> {
+        val element = findElement(name)
+        if (element is JsonArray) {
+            val result = mutableListOf<String>()
+            for (item in element) {
+                result.add(item.jsonPrimitive.content)
+            }
+            return result
         }
         return emptyList()
     }
 
     fun hasSubcategories(name: String): Boolean {
-        val element = jsonFile.get(name)
-        if (element is JsonObject) {
+        val element = findElement(name)
+        // Si el elemento existe en el JSON (es objeto o lista), devolvemos true para navegar
+        if (element != null) {
             return true
         }
         return false
     }
-    fun getSubcategories (category : String ): List<String>{
-        val element = jsonFile.get(category)
+
+    fun getSubcategories(name: String): List<String> {
+        val element = findElement(name)
         if (element is JsonObject) {
             return element.keys.toList()
         }
         return emptyList()
-
     }
 }

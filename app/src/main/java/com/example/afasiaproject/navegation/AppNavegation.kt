@@ -30,8 +30,6 @@ fun AppNavegation(navController: NavHostController, modifier: Modifier = Modifie
         ) { backStackEntry ->
             val name = backStackEntry.arguments?.getString("categoryName") ?: ""
 
-            // Aquí llamamos a la pantalla de categorías pasándole el nombre y el controlador
-            // para que pueda seguir navegando si hay subcategorías
             CategoryScreen(
                 categoryName = name,
                 navController = navController

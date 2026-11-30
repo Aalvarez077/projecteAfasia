@@ -19,28 +19,38 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.afasiaproject.ui.theme.getCategoryColor
 
 @Composable
-fun CategoryScreen(categoryName: String, navController: NavHostController, subCategory: String? =null, modifier: Modifier = Modifier ) {
-
-    val items: List<String> = if (subCategory != null) {
-        VocabularyManager.getWords(categoryName, subCategory)
-    }else if (VocabularyManager.hasSubcategories(categoryName)) {
-        VocabularyManager.getSubcategories(categoryName)
-    }else {
-        VocabularyManager.getWords(categoryName)
-
+fun CategoryScreen(
+    categoryName: String,
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
+    // Lógica para obtener items:
+    // Si tiene subcategorías, cargamos sus nombres.
+    // Si es una lista final, cargamos sus palabras.
+    val items = if (VocabularyManager.hasSubcategories(categoryName)) {
+        val sub = VocabularyManager.getSubcategories(categoryName)
+        if (sub.isEmpty()) {
+            VocabularyManager.getWords(categoryName)
+        } else {
+            sub
+        }
+    } else {
+        emptyList()
     }
+
     val color = getCategoryColor(categoryName)
-    val showingSubcategories = subCategory == null &&
-            VocabularyManager.hasSubcategories(categoryName)
+
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier.padding(16.dp),
@@ -48,45 +58,35 @@ fun CategoryScreen(categoryName: String, navController: NavHostController, subCa
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(items) { item ->
-
-
             Button(
-                onClick = {// TODO:
+                onClick = {
+                    if (VocabularyManager.hasSubcategories(item)) {
+                        navController.navigate("category/$item")
+                    } else {
+                        phrase.add(item)
+                    }
                 },
                 modifier = Modifier
                     .wrapContentWidth()
                     .fillMaxWidth()
-                    .height(100.dp),
+                    .height(80.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = color.copy(alpha = 0.5f),
+                    containerColor = color.copy(alpha = 0.7f),
                 ),
                 border = BorderStroke(2.dp, color),
                 shape = RoundedCornerShape(20.dp)
-
-            ){
+            ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        text = item,
-                        fontSize = 20.sp,
-                        style = LocalTextStyle.current.copy(
-                            drawStyle = Stroke(
-                                miter = 10f,
-                                width = 10f,
-                                join = StrokeJoin.Round
-                            ),
-                            color = color
-                        ),
-                        fontWeight = FontWeight.Bold
-                    )
+
                     Text(
                         text = item,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.surface
+                        color = Color.White,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
         }
     }
-
 }
