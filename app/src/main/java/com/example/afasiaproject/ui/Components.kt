@@ -16,7 +16,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 @Composable
-public fun HorizontalDivider() {
+fun HorizontalDivider() {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
