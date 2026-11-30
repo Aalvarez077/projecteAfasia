@@ -57,7 +57,7 @@ fun AfasiaTopBar(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Atrás",
-                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f)
+                        tint = MaterialTheme.colorScheme.secondary.copy(alpha = 0.7f)
                     )
                 }
             },
