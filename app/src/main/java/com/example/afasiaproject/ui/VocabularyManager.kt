@@ -26,7 +26,7 @@ object VocabularyManager {
         return jsonFile.keys.toList()
     }
 
-    private fun findElement(name: String): JsonElement? {
+     private fun findElement(name: String): JsonElement? {
         val rootElement = jsonFile.get(name)
         if (rootElement != null) {
             return rootElement
