@@ -49,7 +49,7 @@ fun AfasiaTopBar(
     onBackClick: () -> Unit
 ) {
     Column (
-        modifier = Modifier.padding(horizontal = 16.dp)
+        modifier = Modifier.padding(horizontal = 12.dp)
     ){
         TopAppBar(
             navigationIcon = {
