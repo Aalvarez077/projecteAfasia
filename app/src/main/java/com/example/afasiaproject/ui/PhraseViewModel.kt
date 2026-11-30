@@ -32,6 +32,9 @@ fun PhraseViewModel(
     }
 }
 
+fun clearPhrase(){
+    phrase.clear()
+}
 @Preview(showBackground = true)
 @Composable
 fun PhraseViewModelPreview() {

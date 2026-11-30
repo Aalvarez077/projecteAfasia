@@ -49,6 +49,7 @@ dependencies {
     
     // Librería de JSON
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.room.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
