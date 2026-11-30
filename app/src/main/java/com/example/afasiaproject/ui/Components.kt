@@ -14,10 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.room.util.copy
 
 @Composable
-fun HorizontalDivider() {
+public fun HorizontalDivider() {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -31,15 +30,15 @@ fun HorizontalDivider() {
 fun ElevatedWordPhrase(
     word: String
 ) {
-   Card(
+    Card(
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-            ),
+        ),
 
         modifier = Modifier,
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
 
-        ) {
+    ) {
         Text(
             text = word,
             modifier = Modifier
