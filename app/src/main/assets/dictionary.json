@@ -26,7 +26,7 @@
     "Com",
     "Per què"
   ],
-  "Persones i relacions": [
+  "Persones": [
     "Mare",
     "Pare",
     "Fill/a",
@@ -85,7 +85,7 @@
     "Tancar",
     "Pagar"
   ],
-  "Menjar i begudes": [
+  "Alimentació": [
     "Aigua",
     "Llet",
     "Cafè",
@@ -107,7 +107,7 @@
     "Iogurt",
     "Galeta"
   ],
-  "Casa i objectes": [
+  "Casa": [
     "Casa",
     "Pis",
     "Habitació",
@@ -134,7 +134,7 @@
     "Rellotge",
     "Ulleres"
   ],
-  "Llocs i transports": [
+  "Llocs": [
     "Carrer",
     "Plaça",
     "Ciutat",
@@ -183,7 +183,7 @@
     "Ferida",
     "Sang"
   ],
-  "Emocions i necessitats": [
+  "Emocions": [
     "Bé",
     "Malament",
     "Feliç",
@@ -210,7 +210,7 @@
     "Solitari/ària",
     "Ansiós/osa"
   ],
-  "Temps i calendari": [
+  "Temps": [
     "Avui",
     "Ahir",
     "Demà",
@@ -249,7 +249,7 @@
     "Calor",
     "Fred"
   ],
-  "Qualitats i quantitats": [
+  "Qualitats": [
     "Gran",
     "Petit/a",
     "Alt/a",
