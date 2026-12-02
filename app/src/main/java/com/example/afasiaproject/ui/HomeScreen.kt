@@ -32,9 +32,6 @@ fun HomeScreen(
 ){
     val categories = VocabularyManager.getCategories()
 
-
-
-
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = modifier.padding(16.dp),
